@@ -88,6 +88,11 @@ replay_pid*
 *.bak
 *.swp
 
+# Temporary & Scratch
+scratch/
+**/scratch/
+.planning/
+
 # OS Files
 .DS_Store
 Thumbs.db

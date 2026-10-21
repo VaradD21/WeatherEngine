@@ -47,6 +47,11 @@ test-results/
 .antigravity/
 local.properties
 
+# Temporary & Scratch
+scratch/
+**/scratch/
+.planning/
+
 # OS, Databases & Logs
 .DS_Store
 Thumbs.db

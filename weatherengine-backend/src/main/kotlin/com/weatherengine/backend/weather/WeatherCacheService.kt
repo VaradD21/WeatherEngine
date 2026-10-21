@@ -2,20 +2,24 @@ package com.weatherengine.backend.weather
 
 import com.weatherengine.backend.common.ApiException
 import com.weatherengine.backend.config.WEATHER_CACHE_NAME
+import com.weatherengine.backend.testing.WeatherOverrideService
 import org.slf4j.LoggerFactory
+import org.springframework.cache.CacheManager
 import org.springframework.cache.annotation.Cacheable
 import org.springframework.http.HttpStatus
 import org.springframework.stereotype.Service
+import java.util.Locale
 import java.util.concurrent.*
 
 @Service
 class WeatherCacheService(
     private val openMeteoClient: OpenMeteoClient,
-    private val weatherApiClient: WeatherApiClient? = null
+    private val weatherApiClient: WeatherApiClient? = null,
+    private val weatherOverrideService: WeatherOverrideService? = null,
+    private val cacheManager: CacheManager? = null
 ) {
     private val logger = LoggerFactory.getLogger(WeatherCacheService::class.java)
 
-    // Bounded thread pool for parallel weather data fetches (<= 16 threads)
     private val fetchExecutor: ExecutorService = Executors.newFixedThreadPool(
         16,
         object : ThreadFactory {
@@ -28,17 +32,36 @@ class WeatherCacheService(
         }
     )
 
-    /**
-     * Fetches forecast, air quality, and marine data in parallel with a 5s per-call timeout.
-     * Caching uses sync = true to prevent cache stampedes under concurrent traffic.
-     * Air quality and marine failures degrade to null without failing the entire bundle.
-     */
     @Cacheable(
         value = [WEATHER_CACHE_NAME],
         key = "'v4:' + T(java.lang.String).format(T(java.util.Locale).US, '%.2f,%.2f', #lat, #lon)",
         sync = true
     )
     fun getCachedWeatherBundle(lat: Double, lon: Double): WeatherBundleDto {
+        val override = weatherOverrideService?.findOverride(lat, lon)
+        if (override != null) {
+            val base = try {
+                fetchRawBundle(lat, lon)
+            } catch (ex: Exception) {
+                logger.warn("Upstream unavailable during override simulation for ({}, {}), using synthetic base: {}", lat, lon, ex.message)
+                weatherOverrideService.createSyntheticBaseBundle(lat, lon)
+            }
+            return weatherOverrideService.applyOverride(base, override)
+        }
+
+        return fetchRawBundle(lat, lon)
+    }
+
+    fun evictCache(lat: Double, lon: Double) {
+        val key = "v4:" + String.format(Locale.US, "%.2f,%.2f", lat, lon)
+        try {
+            cacheManager?.getCache(WEATHER_CACHE_NAME)?.evict(key)
+        } catch (ex: Exception) {
+            logger.warn("Cache eviction failed for key {}: {}", key, ex.message)
+        }
+    }
+
+    private fun fetchRawBundle(lat: Double, lon: Double): WeatherBundleDto {
         val forecastFuture = CompletableFuture.supplyAsync(
             { openMeteoClient.fetchForecast(lat, lon) },
             fetchExecutor
@@ -93,7 +116,6 @@ class WeatherCacheService(
             null
         }
 
-        // Secondary fallback for air quality if primary returned null/missing
         if ((airQuality?.current?.usAqi == null) && weatherApiClient?.isConfigured() == true) {
             try {
                 val secondary = weatherApiClient.fetchCurrentAndAqi(lat, lon)

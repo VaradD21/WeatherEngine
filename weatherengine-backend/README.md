@@ -38,13 +38,21 @@ src/main/kotlin/com/weatherengine/backend/
 
 ## REST API Endpoints
 
-### Public Endpoints
+### Public & Admin Testing Endpoints
 | Method | Endpoint | Description |
 | :--- | :--- | :--- |
+| `GET` | `/admin/` | Interactive Admin & Weather Simulation Console (Dashboard) |
 | `POST` | `/api/auth/signup` | Register a new user (`email`, `password`) and return a signed JWT |
 | `POST` | `/api/auth/login` | Authenticate an existing user and return a signed JWT |
-| `GET` | `/api/weather?lat={lat}&lon={lon}` | Fetch Redis-cached 7-day forecast + air quality bundle for coordinates |
+| `GET` | `/api/weather?lat={lat}&lon={lon}` | Fetch 7-day forecast + air quality (reflects active simulation overrides) |
 | `GET` | `/actuator/health` | Liveness and readiness health probe |
+| `GET/POST`| `/api/testing/overrides` | List, create, or update location weather/AQI simulation overrides |
+| `DELETE` | `/api/testing/overrides/{id}` | Remove a simulation override and evict cache |
+| `POST` | `/api/testing/overrides/preset` | 1-Click apply test scenarios (e.g., `HAZARDOUS_AQI_1000`, `SEVERE_THUNDERSTORM`) |
+| `POST` | `/api/testing/notifications/evaluate` | Evaluate live weather alerts against user health thresholds |
+| `POST` | `/api/testing/notifications/trigger` | Trigger a test push alert and record to `alert_log` |
+| `GET` | `/api/testing/inspect-weather` | Preview exact JSON payload returned to mobile clients |
+| `GET` | `/api/testing/inspect-homepage` | Preview rendered persona widgets with simulated weather |
 
 ### Authenticated Endpoints (`Authorization: Bearer <token>`)
 | Method | Endpoint | Description |
