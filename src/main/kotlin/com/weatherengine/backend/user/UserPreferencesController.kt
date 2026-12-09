@@ -40,6 +40,7 @@ class UserPreferencesController(
         prefs.temperatureUnit = if (dto.temperatureUnit.equals("FAHRENHEIT", ignoreCase = true)) "FAHRENHEIT" else "CELSIUS"
         prefs.schoolStart = dto.schoolStart.ifBlank { "08:00" }
         prefs.schoolEnd = dto.schoolEnd.ifBlank { "15:00" }
+        prefs.simulationOptIn = dto.simulationOptIn
         prefs.updatedAt = Instant.now()
 
         val saved = preferencesRepository.save(prefs)
@@ -56,6 +57,7 @@ class UserPreferencesController(
             temperatureUnit = this.temperatureUnit,
             schoolStart = this.schoolStart,
             schoolEnd = this.schoolEnd,
+            simulationOptIn = this.simulationOptIn,
             updatedAt = this.updatedAt
         )
     }

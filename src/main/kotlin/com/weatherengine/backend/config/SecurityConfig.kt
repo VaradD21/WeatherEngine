@@ -62,10 +62,13 @@ class SecurityConfig(
                     "/actuator/health",
                     "/error",
                     "/static/**",
-                    "/favicon.ico"
+                    "/favicon.ico",
+                    "/admin/index.html",
+                    "/admin/admin.js",
+                    "/admin/admin.css"
                 ).permitAll()
                 .requestMatchers("/admin/**", "/admin").hasRole("ADMIN")
-                .requestMatchers("/api/testing/**").hasRole("ADMIN")
+                .requestMatchers("/api/testing/**", "/api/admin/**").hasRole("ADMIN")
                 .requestMatchers("/api/**").authenticated()
                 .anyRequest().denyAll()
         }

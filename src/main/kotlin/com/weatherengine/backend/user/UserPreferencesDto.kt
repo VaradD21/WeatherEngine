@@ -11,5 +11,6 @@ data class UserPreferencesDto(
     val temperatureUnit: String = "CELSIUS",
     val schoolStart: String = "08:00",
     val schoolEnd: String = "15:00",
+    val simulationOptIn: Boolean = false,
     val updatedAt: Instant? = null
 )

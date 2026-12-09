@@ -1,0 +1,80 @@
+{
+  "table": [
+    {
+      "name": "GET /actuator/health",
+      "count": 30,
+      "p50": 318,
+      "p95": 1167,
+      "p99": 2936,
+      "avg": 452,
+      "errorCount": 0,
+      "avgBytes": 49
+    },
+    {
+      "name": "POST /api/auth/login",
+      "count": 30,
+      "p50": 776,
+      "p95": 2190,
+      "p99": 3626,
+      "avg": 1012,
+      "errorCount": 0,
+      "avgBytes": 298
+    },
+    {
+      "name": "GET /api/users/me/personas",
+      "count": 30,
+      "p50": 321,
+      "p95": 1352,
+      "p99": 1583,
+      "avg": 480,
+      "errorCount": 0,
+      "avgBytes": 62
+    },
+    {
+      "name": "GET /api/users/me/preferences",
+      "count": 30,
+      "p50": 312,
+      "p95": 1590,
+      "p99": 2539,
+      "avg": 487,
+      "errorCount": 0,
+      "avgBytes": 177
+    },
+    {
+      "name": "GET /api/users/me/health-profile",
+      "count": 30,
+      "p50": 275,
+      "p95": 1509,
+      "p99": 1768,
+      "avg": 373,
+      "errorCount": 0,
+      "avgBytes": 289
+    },
+    {
+      "name": "GET /api/users/me/location-history/recent",
+      "count": 30,
+      "p50": 317,
+      "p95": 1336,
+      "p99": 1528,
+      "avg": 459,
+      "errorCount": 0,
+      "avgBytes": 2
+    }
+  ],
+  "c10": {
+    "concurrency": 10,
+    "totalDurationSec": "2.90",
+    "rps": "3.45",
+    "errorRate": "100.0%",
+    "p50": 2383,
+    "p95": 2891
+  },
+  "c30": {
+    "concurrency": 30,
+    "totalDurationSec": "5.27",
+    "rps": "5.70",
+    "errorRate": "100.0%",
+    "p50": 3681,
+    "p95": 5241
+  }
+}

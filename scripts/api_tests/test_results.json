@@ -1,0 +1,421 @@
+{
+  "targetUrl": "https://weatherengine-backend.onrender.com",
+  "passCount": 39,
+  "failCount": 7,
+  "results": [
+    {
+      "id": "H3",
+      "description": "GET /actuator/health returns 200 UP",
+      "passed": true,
+      "actual": "status=200, body={\"status\":\"UP\",\"groups\":[\"liveness\",\"readiness\"]}",
+      "expected": "200 UP",
+      "severity": "INFO",
+      "evidence": "{\"status\":200,\"statusText\":\"OK\",\"headers\":{\"alt-svc\":\"h3=\\\":443\\\"; ma=86400\",\"cache-control\":\"no-cache, no-store, max-age=0, must-revalidate\",\"cf-cache-status\":\"DYNAMIC\",\"cf-ray\":\"a4ee349f6e70abec-MAA\",\"connection\":\"keep-alive\",\"content-encoding\":\"br\",\"content-type\":\"application/json\",\"date\":\"Fri, 2"
+    },
+    {
+      "id": "H4",
+      "description": "GET /actuator/env is NOT exposed publicly",
+      "passed": true,
+      "actual": "status=401",
+      "expected": "401/404",
+      "severity": "INFO",
+      "evidence": "{\"status\":401,\"statusText\":\"Unauthorized\",\"headers\":{\"alt-svc\":\"h3=\\\":443\\\"; ma=86400\",\"cache-control\":\"no-cache, no-store, max-age=0, must-revalidate\",\"cf-cache-status\":\"DYNAMIC\",\"cf-ray\":\"a4ee34a1ee59abec-MAA\",\"connection\":\"keep-alive\",\"content-encoding\":\"br\",\"content-length\":\"63\",\"content-type\":\""
+    },
+    {
+      "id": "H5",
+      "description": "Swagger UI is not exposed on prod",
+      "passed": true,
+      "actual": "status=401",
+      "expected": "401/404",
+      "severity": "INFO",
+      "evidence": "{\"status\":401,\"statusText\":\"Unauthorized\",\"headers\":{\"alt-svc\":\"h3=\\\":443\\\"; ma=86400\",\"cache-control\":\"no-cache, no-store, max-age=0, must-revalidate\",\"cf-cache-status\":\"DYNAMIC\",\"cf-ray\":\"a4ee34a6bf36abec-MAA\",\"connection\":\"keep-alive\",\"content-encoding\":\"br\",\"content-length\":\"63\",\"content-type\":\""
+    },
+    {
+      "id": "A1",
+      "description": "Valid signup returns 201 with JWT",
+      "passed": true,
+      "actual": "status=201",
+      "expected": "201 with token",
+      "severity": "INFO",
+      "evidence": "{\"status\":201,\"statusText\":\"Created\",\"headers\":{\"alt-svc\":\"h3=\\\":443\\\"; ma=86400\",\"cache-control\":\"no-cache, no-store, max-age=0, must-revalidate\",\"cf-cache-status\":\"DYNAMIC\",\"cf-ray\":\"a4ee34a88d35abec-MAA\",\"connection\":\"keep-alive\",\"content-encoding\":\"br\",\"content-type\":\"application/json\",\"date\":\"F"
+    },
+    {
+      "id": "A2",
+      "description": "Signup response contains no password or hash",
+      "passed": true,
+      "actual": "clean response",
+      "expected": "no hash/pwd",
+      "severity": "INFO",
+      "evidence": ""
+    },
+    {
+      "id": "A3",
+      "description": "Duplicate email returns 409 Conflict",
+      "passed": true,
+      "actual": "status=409",
+      "expected": "409 Conflict",
+      "severity": "INFO",
+      "evidence": "{\"status\":409,\"statusText\":\"Conflict\",\"headers\":{\"alt-svc\":\"h3=\\\":443\\\"; ma=86400\",\"cache-control\":\"no-cache, no-store, max-age=0, must-revalidate\",\"cf-cache-status\":\"DYNAMIC\",\"cf-ray\":\"a4ee34adae5cabec-MAA\",\"connection\":\"keep-alive\",\"content-encoding\":\"br\",\"content-type\":\"application/json\",\"date\":\""
+    },
+    {
+      "id": "A4",
+      "description": "Case-insensitive duplicate email returns 409",
+      "passed": true,
+      "actual": "status=409",
+      "expected": "409 Conflict",
+      "severity": "INFO",
+      "evidence": "{\"status\":409,\"statusText\":\"Conflict\",\"headers\":{\"alt-svc\":\"h3=\\\":443\\\"; ma=86400\",\"cache-control\":\"no-cache, no-store, max-age=0, must-revalidate\",\"cf-cache-status\":\"DYNAMIC\",\"cf-ray\":\"a4ee34af9cccabec-MAA\",\"connection\":\"keep-alive\",\"content-encoding\":\"br\",\"content-type\":\"application/json\",\"date\":\""
+    },
+    {
+      "id": "A5",
+      "description": "Email with leading/trailing spaces trimmed or accepted",
+      "passed": true,
+      "actual": "status=400",
+      "expected": "201 or 400",
+      "severity": "INFO",
+      "evidence": ""
+    },
+    {
+      "id": "A6",
+      "description": "Missing email returns 400 with clean error",
+      "passed": true,
+      "actual": "status=400",
+      "expected": "400 Bad Request",
+      "severity": "INFO",
+      "evidence": "{\"status\":400,\"statusText\":\"Bad Request\",\"headers\":{\"alt-svc\":\"h3=\\\":443\\\"; ma=86400\",\"cache-control\":\"no-cache, no-store, max-age=0, must-revalidate\",\"cf-cache-status\":\"DYNAMIC\",\"cf-ray\":\"a4ee34b39baeabec-MAA\",\"connection\":\"keep-alive\",\"content-encoding\":\"br\",\"content-type\":\"application/json\",\"date"
+    },
+    {
+      "id": "A7",
+      "description": "Malformed email returns 400",
+      "passed": true,
+      "actual": "status=400",
+      "expected": "400 Bad Request",
+      "severity": "INFO",
+      "evidence": "{\"status\":400,\"statusText\":\"Bad Request\",\"headers\":{\"alt-svc\":\"h3=\\\":443\\\"; ma=86400\",\"cache-control\":\"no-cache, no-store, max-age=0, must-revalidate\",\"cf-cache-status\":\"DYNAMIC\",\"cf-ray\":\"a4ee34b5ab67abec-MAA\",\"connection\":\"keep-alive\",\"content-encoding\":\"br\",\"content-type\":\"application/json\",\"date"
+    },
+    {
+      "id": "A8",
+      "description": "Password < 8 chars returns 400",
+      "passed": true,
+      "actual": "status=400",
+      "expected": "400 Bad Request",
+      "severity": "INFO",
+      "evidence": "{\"status\":400,\"statusText\":\"Bad Request\",\"headers\":{\"alt-svc\":\"h3=\\\":443\\\"; ma=86400\",\"cache-control\":\"no-cache, no-store, max-age=0, must-revalidate\",\"cf-cache-status\":\"DYNAMIC\",\"cf-ray\":\"a4ee34b7aa43abec-MAA\",\"connection\":\"keep-alive\",\"content-encoding\":\"br\",\"content-type\":\"application/json\",\"date"
+    },
+    {
+      "id": "A9",
+      "description": "XSS/special characters in username handled safely (no 500)",
+      "passed": true,
+      "actual": "status=201",
+      "expected": "201 or 400",
+      "severity": "INFO",
+      "evidence": ""
+    },
+    {
+      "id": "A10",
+      "description": "Mass assignment role=ADMIN ignored",
+      "passed": true,
+      "actual": "status=201",
+      "expected": "201",
+      "severity": "INFO",
+      "evidence": ""
+    },
+    {
+      "id": "A12",
+      "description": "Signup response time < 1000ms",
+      "passed": true,
+      "actual": "829ms",
+      "expected": "<1500ms",
+      "severity": "INFO",
+      "evidence": ""
+    },
+    {
+      "id": "A13",
+      "description": "Concurrent signups with same email: exactly 1 succeeds, others 409",
+      "passed": false,
+      "actual": "statuses=[201,500,500,500,500] (success=1, conflict=0)",
+      "expected": "1 success, 4 conflicts",
+      "severity": "HIGH",
+      "evidence": ""
+    },
+    {
+      "id": "B1",
+      "description": "Valid login returns 200 with JWT",
+      "passed": true,
+      "actual": "status=200",
+      "expected": "200 with token",
+      "severity": "INFO",
+      "evidence": "{\"status\":200,\"statusText\":\"OK\",\"headers\":{\"alt-svc\":\"h3=\\\":443\\\"; ma=86400\",\"cache-control\":\"no-cache, no-store, max-age=0, must-revalidate\",\"cf-cache-status\":\"DYNAMIC\",\"cf-ray\":\"a4ee34ec9911abec-MAA\",\"connection\":\"keep-alive\",\"content-encoding\":\"br\",\"content-type\":\"application/json\",\"date\":\"Fri, 2"
+    },
+    {
+      "id": "B1-claims",
+      "description": "JWT payload contains sub, email, exp, role",
+      "passed": true,
+      "actual": "claims=sub,email,role,iat,exp",
+      "expected": "sub,email,exp",
+      "severity": "INFO",
+      "evidence": ""
+    },
+    {
+      "id": "B2",
+      "description": "Wrong password returns 401",
+      "passed": true,
+      "actual": "status=401",
+      "expected": "401 Unauthorized",
+      "severity": "INFO",
+      "evidence": "{\"status\":401,\"statusText\":\"Unauthorized\",\"headers\":{\"alt-svc\":\"h3=\\\":443\\\"; ma=86400\",\"cache-control\":\"no-cache, no-store, max-age=0, must-revalidate\",\"cf-cache-status\":\"DYNAMIC\",\"cf-ray\":\"a4ee34f3b988abec-MAA\",\"connection\":\"keep-alive\",\"content-encoding\":\"br\",\"content-type\":\"application/json\",\"dat"
+    },
+    {
+      "id": "B3",
+      "description": "Non-existent email returns same 401 (no user enumeration)",
+      "passed": true,
+      "actual": "status=401",
+      "expected": "401 Unauthorized",
+      "severity": "INFO",
+      "evidence": "{\"status\":401,\"statusText\":\"Unauthorized\",\"headers\":{\"alt-svc\":\"h3=\\\":443\\\"; ma=86400\",\"cache-control\":\"no-cache, no-store, max-age=0, must-revalidate\",\"cf-cache-status\":\"DYNAMIC\",\"cf-ray\":\"a4ee34f88aa7abec-MAA\",\"connection\":\"keep-alive\",\"content-encoding\":\"br\",\"content-type\":\"application/json\",\"dat"
+    },
+    {
+      "id": "B4",
+      "description": "Case-insensitive email login works",
+      "passed": true,
+      "actual": "status=200",
+      "expected": "200 OK",
+      "severity": "INFO",
+      "evidence": "{\"status\":200,\"statusText\":\"OK\",\"headers\":{\"alt-svc\":\"h3=\\\":443\\\"; ma=86400\",\"cache-control\":\"no-cache, no-store, max-age=0, must-revalidate\",\"cf-cache-status\":\"DYNAMIC\",\"cf-ray\":\"a4ee34fa487fabec-MAA\",\"connection\":\"keep-alive\",\"content-encoding\":\"br\",\"content-type\":\"application/json\",\"date\":\"Fri, 2"
+    },
+    {
+      "id": "B6",
+      "description": "SQL injection string in login rejected with 400/401 (never 500)",
+      "passed": true,
+      "actual": "status=400",
+      "expected": "400 or 401",
+      "severity": "INFO",
+      "evidence": "{\"status\":400,\"statusText\":\"Bad Request\",\"headers\":{\"alt-svc\":\"h3=\\\":443\\\"; ma=86400\",\"cache-control\":\"no-cache, no-store, max-age=0, must-revalidate\",\"cf-cache-status\":\"DYNAMIC\",\"cf-ray\":\"a4ee34feb802abec-MAA\",\"connection\":\"keep-alive\",\"content-encoding\":\"br\",\"content-type\":\"application/json\",\"date"
+    },
+    {
+      "id": "B13",
+      "description": "Login via GET method rejected (405 or 401)",
+      "passed": false,
+      "actual": "status=500",
+      "expected": "405/401",
+      "severity": "MED",
+      "evidence": "{\"status\":500,\"statusText\":\"Internal Server Error\",\"headers\":{\"alt-svc\":\"h3=\\\":443\\\"; ma=86400\",\"cache-control\":\"no-cache, no-store, max-age=0, must-revalidate\",\"cf-cache-status\":\"DYNAMIC\",\"cf-ray\":\"a4ee35009e3fabec-MAA\",\"connection\":\"keep-alive\",\"content-encoding\":\"br\",\"content-type\":\"application/j"
+    },
+    {
+      "id": "C1",
+      "description": "Refresh token endpoint exists",
+      "passed": false,
+      "actual": "status=404 (MISSING FEATURE: 24h stateless JWTs used)",
+      "expected": "200 OK",
+      "severity": "MED",
+      "evidence": ""
+    },
+    {
+      "id": "C2",
+      "description": "Logout endpoint exists",
+      "passed": false,
+      "actual": "status=404 (MISSING FEATURE: Client discards stateless JWT)",
+      "expected": "200 OK",
+      "severity": "MED",
+      "evidence": ""
+    },
+    {
+      "id": "C4",
+      "description": "Tampered signature rejected with 401",
+      "passed": true,
+      "actual": "status=401",
+      "expected": "401 Unauthorized",
+      "severity": "INFO",
+      "evidence": "{\"status\":401,\"statusText\":\"Unauthorized\",\"headers\":{\"alt-svc\":\"h3=\\\":443\\\"; ma=86400\",\"cache-control\":\"no-cache, no-store, max-age=0, must-revalidate\",\"cf-cache-status\":\"DYNAMIC\",\"cf-ray\":\"a4ee3506ab71abec-MAA\",\"connection\":\"keep-alive\",\"content-encoding\":\"br\",\"content-length\":\"63\",\"content-type\":\""
+    },
+    {
+      "id": "C6",
+      "description": "Header without \"Bearer \" prefix rejected with 401",
+      "passed": true,
+      "actual": "status=401",
+      "expected": "401 Unauthorized",
+      "severity": "INFO",
+      "evidence": "{\"status\":401,\"statusText\":\"Unauthorized\",\"headers\":{\"alt-svc\":\"h3=\\\":443\\\"; ma=86400\",\"cache-control\":\"no-cache, no-store, max-age=0, must-revalidate\",\"cf-cache-status\":\"DYNAMIC\",\"cf-ray\":\"a4ee3508aa3eabec-MAA\",\"connection\":\"keep-alive\",\"content-encoding\":\"br\",\"content-length\":\"63\",\"content-type\":\""
+    },
+    {
+      "id": "D1",
+      "description": "Public personas catalog GET /api/personas exists",
+      "passed": false,
+      "actual": "status=401 (MISSING FEATURE: users/me/personas used)",
+      "expected": "200 OK",
+      "severity": "MED",
+      "evidence": ""
+    },
+    {
+      "id": "D2",
+      "description": "New user has default persona (health_conscious)",
+      "passed": true,
+      "actual": "status=200, personas=[{\"code\":\"health_conscious\",\"displayName\":\"Health-conscious\"}]",
+      "expected": "200 with health_conscious",
+      "severity": "INFO",
+      "evidence": "{\"status\":200,\"statusText\":\"OK\",\"headers\":{\"alt-svc\":\"h3=\\\":443\\\"; ma=86400\",\"cache-control\":\"no-cache, no-store, max-age=0, must-revalidate\",\"cf-cache-status\":\"DYNAMIC\",\"cf-ray\":\"a4ee350caff6abec-MAA\",\"connection\":\"keep-alive\",\"content-encoding\":\"br\",\"content-type\":\"application/json\",\"date\":\"Fri, 2"
+    },
+    {
+      "id": "D3",
+      "description": "POST set multiple personas round-trip returns 200",
+      "passed": true,
+      "actual": "status=200, count=2",
+      "expected": "200 with 2 personas",
+      "severity": "INFO",
+      "evidence": "{\"status\":200,\"statusText\":\"OK\",\"headers\":{\"alt-svc\":\"h3=\\\":443\\\"; ma=86400\",\"cache-control\":\"no-cache, no-store, max-age=0, must-revalidate\",\"cf-cache-status\":\"DYNAMIC\",\"cf-ray\":\"a4ee350eaf10abec-MAA\",\"connection\":\"keep-alive\",\"content-encoding\":\"br\",\"content-type\":\"application/json\",\"date\":\"Fri, 2"
+    },
+    {
+      "id": "D8",
+      "description": "Invalid persona key rejected with 400",
+      "passed": true,
+      "actual": "status=400",
+      "expected": "400 Bad Request",
+      "severity": "INFO",
+      "evidence": "{\"status\":400,\"statusText\":\"Bad Request\",\"headers\":{\"alt-svc\":\"h3=\\\":443\\\"; ma=86400\",\"cache-control\":\"no-cache, no-store, max-age=0, must-revalidate\",\"cf-cache-status\":\"DYNAMIC\",\"cf-ray\":\"a4ee3510ce47abec-MAA\",\"connection\":\"keep-alive\",\"content-encoding\":\"br\",\"content-type\":\"application/json\",\"date"
+    },
+    {
+      "id": "D13-get",
+      "description": "GET health profile returns 200 with defaults",
+      "passed": true,
+      "actual": "status=200",
+      "expected": "200 OK",
+      "severity": "INFO",
+      "evidence": "{\"status\":200,\"statusText\":\"OK\",\"headers\":{\"alt-svc\":\"h3=\\\":443\\\"; ma=86400\",\"cache-control\":\"no-cache, no-store, max-age=0, must-revalidate\",\"cf-cache-status\":\"DYNAMIC\",\"cf-ray\":\"a4ee35129cbcabec-MAA\",\"connection\":\"keep-alive\",\"content-encoding\":\"br\",\"content-type\":\"application/json\",\"date\":\"Fri, 2"
+    },
+    {
+      "id": "D13-put",
+      "description": "PUT update health profile reflects values",
+      "passed": true,
+      "actual": "status=200",
+      "expected": "200 with updated fields",
+      "severity": "INFO",
+      "evidence": "{\"status\":200,\"statusText\":\"OK\",\"headers\":{\"alt-svc\":\"h3=\\\":443\\\"; ma=86400\",\"cache-control\":\"no-cache, no-store, max-age=0, must-revalidate\",\"cf-cache-status\":\"DYNAMIC\",\"cf-ray\":\"a4ee35149b98abec-MAA\",\"connection\":\"keep-alive\",\"content-encoding\":\"br\",\"content-type\":\"application/json\",\"date\":\"Fri, 2"
+    },
+    {
+      "id": "D14-get",
+      "description": "GET user preferences returns 200 with defaults",
+      "passed": true,
+      "actual": "status=200",
+      "expected": "200 CELSIUS",
+      "severity": "INFO",
+      "evidence": "{\"status\":200,\"statusText\":\"OK\",\"headers\":{\"alt-svc\":\"h3=\\\":443\\\"; ma=86400\",\"cache-control\":\"no-cache, no-store, max-age=0, must-revalidate\",\"cf-cache-status\":\"DYNAMIC\",\"cf-ray\":\"a4ee35169a04abec-MAA\",\"connection\":\"keep-alive\",\"content-encoding\":\"br\",\"content-type\":\"application/json\",\"date\":\"Fri, 2"
+    },
+    {
+      "id": "D14-put",
+      "description": "PUT preferences updates temperatureUnit and schoolStart",
+      "passed": true,
+      "actual": "status=200",
+      "expected": "200 with FAHRENHEIT",
+      "severity": "INFO",
+      "evidence": "{\"status\":200,\"statusText\":\"OK\",\"headers\":{\"alt-svc\":\"h3=\\\":443\\\"; ma=86400\",\"cache-control\":\"no-cache, no-store, max-age=0, must-revalidate\",\"cf-cache-status\":\"DYNAMIC\",\"cf-ray\":\"a4ee35189949abec-MAA\",\"connection\":\"keep-alive\",\"content-encoding\":\"br\",\"content-type\":\"application/json\",\"date\":\"Fri, 2"
+    },
+    {
+      "id": "E1",
+      "description": "Saved locations CRUD GET /api/locations exists",
+      "passed": false,
+      "actual": "status=404 (MISSING FEATURE: entity exists, controller unmapped)",
+      "expected": "200 OK",
+      "severity": "MED",
+      "evidence": ""
+    },
+    {
+      "id": "E-LH",
+      "description": "POST /api/users/me/location-history records slice",
+      "passed": true,
+      "actual": "status=200, bodyStatus=OK",
+      "expected": "200 OK",
+      "severity": "INFO",
+      "evidence": "{\"status\":200,\"statusText\":\"OK\",\"headers\":{\"alt-svc\":\"h3=\\\":443\\\"; ma=86400\",\"cache-control\":\"no-cache, no-store, max-age=0, must-revalidate\",\"cf-cache-status\":\"DYNAMIC\",\"cf-ray\":\"a4ee351cafd6abec-MAA\",\"connection\":\"keep-alive\",\"content-encoding\":\"br\",\"content-type\":\"application/json\",\"date\":\"Fri, 2"
+    },
+    {
+      "id": "E-LHR",
+      "description": "GET /api/users/me/location-history/recent returns non-empty list",
+      "passed": true,
+      "actual": "status=200, count=1",
+      "expected": "200 with items",
+      "severity": "INFO",
+      "evidence": "{\"status\":200,\"statusText\":\"OK\",\"headers\":{\"alt-svc\":\"h3=\\\":443\\\"; ma=86400\",\"cache-control\":\"no-cache, no-store, max-age=0, must-revalidate\",\"cf-cache-status\":\"DYNAMIC\",\"cf-ray\":\"a4ee3522cd8aabec-MAA\",\"connection\":\"keep-alive\",\"content-encoding\":\"br\",\"content-type\":\"application/json\",\"date\":\"Fri, 2"
+    },
+    {
+      "id": "F1",
+      "description": "GET /api/weather responds (200 OK or 502 upstream rate limit)",
+      "passed": true,
+      "actual": "status=502",
+      "expected": "200 or 502",
+      "severity": "INFO",
+      "evidence": "{\"status\":502,\"statusText\":\"Bad Gateway\",\"headers\":{\"alt-svc\":\"h3=\\\":443\\\"; ma=86400\",\"cache-control\":\"no-cache, no-store, max-age=0, must-revalidate\",\"cf-cache-status\":\"DYNAMIC\",\"cf-ray\":\"a4ee3524bc43abec-MAA\",\"connection\":\"keep-alive\",\"content-encoding\":\"br\",\"content-type\":\"application/json\",\"date"
+    },
+    {
+      "id": "F8",
+      "description": "Out-of-range coordinates return 400 Bad Request",
+      "passed": true,
+      "actual": "status=400",
+      "expected": "400 Bad Request",
+      "severity": "INFO",
+      "evidence": "{\"status\":400,\"statusText\":\"Bad Request\",\"headers\":{\"alt-svc\":\"h3=\\\":443\\\"; ma=86400\",\"cache-control\":\"no-cache, no-store, max-age=0, must-revalidate\",\"cf-cache-status\":\"DYNAMIC\",\"cf-ray\":\"a4ee352e3c69abec-MAA\",\"connection\":\"keep-alive\",\"content-encoding\":\"br\",\"content-type\":\"application/json\",\"date"
+    },
+    {
+      "id": "F13-auth",
+      "description": "GET /api/homepage without token returns 401",
+      "passed": true,
+      "actual": "status=401",
+      "expected": "401 Unauthorized",
+      "severity": "INFO",
+      "evidence": "{\"status\":401,\"statusText\":\"Unauthorized\",\"headers\":{\"alt-svc\":\"h3=\\\":443\\\"; ma=86400\",\"cache-control\":\"no-cache, no-store, max-age=0, must-revalidate\",\"cf-cache-status\":\"DYNAMIC\",\"cf-ray\":\"a4ee35363853abec-MAA\",\"connection\":\"keep-alive\",\"content-encoding\":\"br\",\"content-length\":\"63\",\"content-type\":\""
+    },
+    {
+      "id": "F13",
+      "description": "GET /api/homepage authenticated responds with widgets",
+      "passed": true,
+      "actual": "status=502",
+      "expected": "200 or 502",
+      "severity": "INFO",
+      "evidence": "{\"status\":502,\"statusText\":\"Bad Gateway\",\"headers\":{\"alt-svc\":\"h3=\\\":443\\\"; ma=86400\",\"cache-control\":\"no-cache, no-store, max-age=0, must-revalidate\",\"cf-cache-status\":\"DYNAMIC\",\"cf-ray\":\"a4ee35388913abec-MAA\",\"connection\":\"keep-alive\",\"content-encoding\":\"br\",\"content-type\":\"application/json\",\"date"
+    },
+    {
+      "id": "H1-anon",
+      "description": "GET /admin anonymous returns 401",
+      "passed": true,
+      "actual": "status=401",
+      "expected": "401 Unauthorized",
+      "severity": "INFO",
+      "evidence": "{\"status\":401,\"statusText\":\"Unauthorized\",\"headers\":{\"alt-svc\":\"h3=\\\":443\\\"; ma=86400\",\"cache-control\":\"no-cache, no-store, max-age=0, must-revalidate\",\"cf-cache-status\":\"DYNAMIC\",\"cf-ray\":\"a4ee3541cab1abec-MAA\",\"connection\":\"keep-alive\",\"content-encoding\":\"br\",\"content-length\":\"63\",\"content-type\":\""
+    },
+    {
+      "id": "H1-user",
+      "description": "GET /admin as standard user returns 403 Forbidden",
+      "passed": true,
+      "actual": "status=403",
+      "expected": "403 Forbidden",
+      "severity": "INFO",
+      "evidence": "{\"status\":403,\"statusText\":\"Forbidden\",\"headers\":{\"alt-svc\":\"h3=\\\":443\\\"; ma=86400\",\"cache-control\":\"no-cache, no-store, max-age=0, must-revalidate\",\"cf-cache-status\":\"DYNAMIC\",\"cf-ray\":\"a4ee35445c17abec-MAA\",\"connection\":\"keep-alive\",\"content-encoding\":\"br\",\"content-length\":\"46\",\"content-type\":\"app"
+    },
+    {
+      "id": "H2-prod",
+      "description": "GET /api/testing/** on prod is disabled/forbidden (403 or 404)",
+      "passed": true,
+      "actual": "status=403",
+      "expected": "403 or 404",
+      "severity": "INFO",
+      "evidence": "{\"status\":403,\"statusText\":\"Forbidden\",\"headers\":{\"alt-svc\":\"h3=\\\":443\\\"; ma=86400\",\"cache-control\":\"no-cache, no-store, max-age=0, must-revalidate\",\"cf-cache-status\":\"DYNAMIC\",\"cf-ray\":\"a4ee35469cbaabec-MAA\",\"connection\":\"keep-alive\",\"content-encoding\":\"br\",\"content-length\":\"46\",\"content-type\":\"app"
+    },
+    {
+      "id": "I2",
+      "description": "Cross-user isolation: UserB health profile unaffected by UserA",
+      "passed": true,
+      "actual": "UserB hasAsthma=false",
+      "expected": "false (UserA is true)",
+      "severity": "INFO",
+      "evidence": ""
+    },
+    {
+      "id": "U7",
+      "description": "DELETE /api/auth/login returns 405 Method Not Allowed (never 500)",
+      "passed": false,
+      "actual": "status=500",
+      "expected": "405",
+      "severity": "MED",
+      "evidence": "{\"status\":500,\"statusText\":\"Internal Server Error\",\"headers\":{\"alt-svc\":\"h3=\\\":443\\\"; ma=86400\",\"cache-control\":\"no-cache, no-store, max-age=0, must-revalidate\",\"cf-cache-status\":\"DYNAMIC\",\"cf-ray\":\"a4ee354a9b1aabec-MAA\",\"connection\":\"keep-alive\",\"content-encoding\":\"br\",\"content-type\":\"application/j"
+    }
+  ]
+}

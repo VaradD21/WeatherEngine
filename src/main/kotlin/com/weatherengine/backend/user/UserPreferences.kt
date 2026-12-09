@@ -30,6 +30,9 @@ class UserPreferences(
     @Column(name = "school_end")
     var schoolEnd: String = "15:00",
 
+    @Column(name = "simulation_opt_in", nullable = false)
+    var simulationOptIn: Boolean = false,
+
     @Column(name = "updated_at")
     var updatedAt: Instant = Instant.now()
 )

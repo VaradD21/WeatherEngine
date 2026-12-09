@@ -6,6 +6,9 @@ app-config.properties
 *.env
 .env.*
 !.env.example
+docker-compose.override.yml
+application-local.yml
+**/application-local.yml
 firebase-service-account.json
 google-services.json
 *.apk
