@@ -113,5 +113,52 @@ interface ApiService {
 
     @GET("api/users/me/location-history/predictive-alerts")
     suspend fun getPredictiveAlerts(): Response<List<com.weatherengine.app.data.model.PredictiveWeatherAlertDto>>
+
+    @GET("api/locations")
+    suspend fun getSavedLocations(): Response<List<com.weatherengine.app.data.model.SavedLocationDto>>
+
+    @POST("api/locations")
+    suspend fun addSavedLocation(
+        @Body request: com.weatherengine.app.data.model.CreateSavedLocationRequest
+    ): Response<com.weatherengine.app.data.model.SavedLocationDto>
+
+    @PUT("api/locations/{id}/primary")
+    suspend fun setPrimaryLocation(
+        @retrofit2.http.Path("id") id: String
+    ): Response<com.weatherengine.app.data.model.SavedLocationDto>
+
+    @retrofit2.http.DELETE("api/locations/{id}")
+    suspend fun deleteSavedLocation(
+        @retrofit2.http.Path("id") id: String
+    ): Response<Unit>
+
+    @GET("api/alerts/reminders")
+    suspend fun getReminders(): Response<List<com.weatherengine.app.data.model.ConditionalAlertDto>>
+
+    @POST("api/alerts/reminders")
+    suspend fun createReminder(
+        @Body request: com.weatherengine.app.data.model.CreateConditionalAlertRequest
+    ): Response<com.weatherengine.app.data.model.ConditionalAlertDto>
+
+    @retrofit2.http.DELETE("api/alerts/reminders/{id}")
+    suspend fun deleteReminder(
+        @retrofit2.http.Path("id") id: String
+    ): Response<Unit>
+
+    @GET("api/notifications/pending")
+    suspend fun getPendingNotifications(): Response<List<com.weatherengine.app.data.model.NotificationEventDto>>
+
+    @GET("api/notifications/history")
+    suspend fun getNotificationHistory(): Response<List<com.weatherengine.app.data.model.NotificationEventDto>>
+
+    @POST("api/notifications/{id}/acknowledge")
+    suspend fun acknowledgeNotification(
+        @retrofit2.http.Path("id") id: String
+    ): Response<com.weatherengine.app.data.model.NotificationEventDto>
+
+    @POST("api/assistant/chat")
+    suspend fun chatWithAssistant(
+        @Body request: com.weatherengine.app.data.model.AssistantChatRequest
+    ): Response<com.weatherengine.app.data.model.AssistantChatResponse>
 }
 

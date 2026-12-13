@@ -123,6 +123,16 @@ open class SettingsStore(private val dataStore: DataStore<Preferences>? = null) 
             prefs.remove(KEY_EMAIL)
             prefs.remove(KEY_CACHED_HOMEPAGE_JSON)
             prefs.remove(KEY_CACHED_HOMEPAGE_TIME)
+            prefs.remove(KEY_CACHED_FORECAST_JSON)
+            prefs.remove(KEY_CACHED_FORECAST_TIME)
+            prefs.remove(KEY_CACHED_FORECAST_LOC_KEY)
+            prefs.remove(KEY_SELECTED_PERSONAS)
+            prefs.remove(KEY_WIDGET_ORDER)
+            prefs.remove(KEY_DISABLED_WIDGETS)
+            prefs.remove(KEY_HOME_LAT)
+            prefs.remove(KEY_HOME_LON)
+            prefs.remove(KEY_HOME_NAME)
+            prefs.remove(KEY_HOME_RAIN_ALERT_ENABLED)
         }
     }
 

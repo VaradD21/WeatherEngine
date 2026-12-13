@@ -63,6 +63,24 @@ interface WeatherEngineRepository {
         NetworkResult.Failure(FailureKind.Client, "Not implemented")
     suspend fun getPredictiveAlerts(): NetworkResult<List<com.weatherengine.app.data.model.PredictiveWeatherAlertDto>> =
         NetworkResult.Success(emptyList())
+    suspend fun getSavedLocations(): NetworkResult<List<com.weatherengine.app.data.model.SavedLocationDto>> =
+        NetworkResult.Success(emptyList())
+    suspend fun addSavedLocation(request: com.weatherengine.app.data.model.CreateSavedLocationRequest): NetworkResult<com.weatherengine.app.data.model.SavedLocationDto> =
+        NetworkResult.Failure(FailureKind.Client, "Not implemented")
+    suspend fun setPrimaryLocation(id: String): NetworkResult<com.weatherengine.app.data.model.SavedLocationDto> =
+        NetworkResult.Failure(FailureKind.Client, "Not implemented")
+    suspend fun deleteSavedLocation(id: String): NetworkResult<Unit> =
+        NetworkResult.Failure(FailureKind.Client, "Not implemented")
+    suspend fun getReminders(): NetworkResult<List<com.weatherengine.app.data.model.ConditionalAlertDto>> =
+        NetworkResult.Success(emptyList())
+    suspend fun createReminder(request: com.weatherengine.app.data.model.CreateConditionalAlertRequest): NetworkResult<com.weatherengine.app.data.model.ConditionalAlertDto> =
+        NetworkResult.Failure(FailureKind.Client, "Not implemented")
+    suspend fun deleteReminder(id: String): NetworkResult<Unit> =
+        NetworkResult.Failure(FailureKind.Client, "Not implemented")
+    suspend fun getNotificationHistory(): NetworkResult<List<com.weatherengine.app.data.model.NotificationEventDto>> =
+        NetworkResult.Success(emptyList())
+    suspend fun chatWithAssistant(request: com.weatherengine.app.data.model.AssistantChatRequest): NetworkResult<com.weatherengine.app.data.model.AssistantChatResponse> =
+        NetworkResult.Failure(FailureKind.Client, "Not implemented")
 }
 
 class RemoteRepository(
@@ -187,6 +205,50 @@ class RemoteRepository(
             apiServiceProvider().getPredictiveAlerts()
         }
     }
+
+    override suspend fun getSavedLocations(): NetworkResult<List<com.weatherengine.app.data.model.SavedLocationDto>> =
+        safeApiCall(isProtected = true) { apiServiceProvider().getSavedLocations() }
+
+    override suspend fun addSavedLocation(
+        request: com.weatherengine.app.data.model.CreateSavedLocationRequest
+    ): NetworkResult<com.weatherengine.app.data.model.SavedLocationDto> =
+        safeApiCall(isProtected = true) { apiServiceProvider().addSavedLocation(request) }
+
+    override suspend fun setPrimaryLocation(id: String): NetworkResult<com.weatherengine.app.data.model.SavedLocationDto> =
+        safeApiCall(isProtected = true) { apiServiceProvider().setPrimaryLocation(id) }
+
+    override suspend fun deleteSavedLocation(id: String): NetworkResult<Unit> =
+        safeUnitCall { apiServiceProvider().deleteSavedLocation(id) }
+
+    override suspend fun getReminders(): NetworkResult<List<com.weatherengine.app.data.model.ConditionalAlertDto>> =
+        safeApiCall(isProtected = true) { apiServiceProvider().getReminders() }
+
+    override suspend fun createReminder(
+        request: com.weatherengine.app.data.model.CreateConditionalAlertRequest
+    ): NetworkResult<com.weatherengine.app.data.model.ConditionalAlertDto> =
+        safeApiCall(isProtected = true) { apiServiceProvider().createReminder(request) }
+
+    override suspend fun deleteReminder(id: String): NetworkResult<Unit> =
+        safeUnitCall { apiServiceProvider().deleteReminder(id) }
+
+    override suspend fun getNotificationHistory(): NetworkResult<List<com.weatherengine.app.data.model.NotificationEventDto>> =
+        safeApiCall(isProtected = true) { apiServiceProvider().getNotificationHistory() }
+
+    override suspend fun chatWithAssistant(
+        request: com.weatherengine.app.data.model.AssistantChatRequest
+    ): NetworkResult<com.weatherengine.app.data.model.AssistantChatResponse> =
+        safeApiCall(isProtected = true) { apiServiceProvider().chatWithAssistant(request) }
+
+    private suspend fun safeUnitCall(apiCall: suspend () -> Response<Unit>): NetworkResult<Unit> =
+        withContext(ioDispatcher) {
+            try {
+                val response = apiCall()
+                if (response.isSuccessful) NetworkResult.Success(Unit)
+                else safeApiCall(isProtected = true) { response }
+            } catch (ex: Exception) {
+                NetworkResult.Failure(FailureKind.Network, ex.message ?: "Network error")
+            }
+        }
 
     private suspend fun <T> safeApiCall(
         isProtected: Boolean,

@@ -103,4 +103,13 @@ class AppContainer(context: Context) {
 
     val repository: WeatherEngineRepository
         get() = remoteRepository
+
+    suspend fun getPendingNotificationsForWorker(): List<com.weatherengine.app.data.model.NotificationEventDto> {
+        val resp = getApiService().getPendingNotifications()
+        return if (resp.isSuccessful) resp.body().orEmpty() else emptyList()
+    }
+
+    suspend fun acknowledgeNotificationForWorker(id: String) {
+        runCatching { getApiService().acknowledgeNotification(id) }
+    }
 }

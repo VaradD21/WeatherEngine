@@ -49,6 +49,7 @@ data class UserPreferencesDto(
     val temperatureUnit: String = "CELSIUS",
     val schoolStart: String = "08:00",
     val schoolEnd: String = "15:00",
+    val simulationOptIn: Boolean = false,
     val updatedAt: String? = null
 )
 
@@ -111,5 +112,85 @@ data class LocationRecordResponse(
     val longitude: Double,
     val recordedAt: String,
     val predictedAlert: PredictiveWeatherAlertDto? = null
+)
+
+@Serializable
+data class SavedLocationDto(
+    val id: String,
+    val label: String,
+    val latitude: Double,
+    val longitude: Double,
+    val isPrimary: Boolean = false
+)
+
+@Serializable
+data class CreateSavedLocationRequest(
+    val label: String,
+    val latitude: Double,
+    val longitude: Double,
+    val isPrimary: Boolean = false
+)
+
+@Serializable
+data class ConditionalAlertDto(
+    val id: String,
+    val locationLabel: String,
+    val latitude: Double,
+    val longitude: Double,
+    val timezone: String = "UTC",
+    val conditionType: String,
+    val thresholdValue: Double? = null,
+    val timeWindow: String,
+    val startAt: String? = null,
+    val endAt: String? = null,
+    val contextReason: String? = null,
+    val status: String = "ACTIVE",
+    val active: Boolean,
+    val lastTriggeredAt: String? = null,
+    val createdAt: String
+)
+
+@Serializable
+data class CreateConditionalAlertRequest(
+    val locationLabel: String = "Current Location",
+    val latitude: Double,
+    val longitude: Double,
+    val conditionType: String,
+    val thresholdValue: Double? = null,
+    val timeWindow: String = "TOMORROW"
+)
+
+@Serializable
+data class NotificationEventDto(
+    val id: String,
+    val reminderId: String? = null,
+    val alertType: String,
+    val title: String,
+    val message: String,
+    val locationLabel: String,
+    val isSimulated: Boolean = false,
+    val acknowledged: Boolean = false,
+    val isRead: Boolean = false,
+    val createdAt: String
+)
+
+@Serializable
+data class AssistantChatRequest(
+    val query: String,
+    val latitude: Double = 19.0760,
+    val longitude: Double = 72.8777,
+    val locationLabel: String = "Current Location"
+)
+
+@Serializable
+data class AssistantChatResponse(
+    val intent: String,
+    val reply: String,
+    val groundedSource: String = "HYBRID_RULES_AND_LIVE_WEATHER",
+    val createdReminderId: String? = null,
+    val resolvedLocation: String? = null,
+    val resolvedDateRange: String? = null,
+    val reminderStatus: String? = null,
+    val suggestedAction: String? = null
 )
 

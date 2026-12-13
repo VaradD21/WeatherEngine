@@ -42,7 +42,10 @@ fun HomeScreen(
     onNavigateSettings: () -> Unit,
     onNavigatePersonas: () -> Unit,
     onNavigateAuth: () -> Unit,
-    onNavigateCustomize: () -> Unit = {}
+    onNavigateCustomize: () -> Unit = {},
+    onNavigateAssistant: () -> Unit = {},
+    onNavigateAlerts: () -> Unit = {},
+    onNavigateLocations: () -> Unit = {}
 ) {
     val forecastState by viewModel.forecastState.collectAsState()
     val locationLabel by viewModel.locationLabel.collectAsState()
@@ -86,13 +89,24 @@ fun HomeScreen(
             TopAppBar(
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
                 title = {
-                    Column {
-                        Text(
-                            text = "WeatherEngine",
-                            style = MaterialTheme.typography.titleLarge,
-                            fontWeight = FontWeight.ExtraBold,
-                            letterSpacing = (-0.5).sp
-                        )
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Surface(
+                            shape = RoundedCornerShape(10.dp),
+                            color = MaterialTheme.colorScheme.primaryContainer,
+                            modifier = Modifier.size(34.dp)
+                        ) {
+                            Box(contentAlignment = Alignment.Center) {
+                                Icon(
+                                    imageVector = Icons.Default.WbSunny,
+                                    contentDescription = "Mausam Logo",
+                                    tint = MaterialTheme.colorScheme.primary,
+                                    modifier = Modifier.size(20.dp)
+                                )
+                            }
+                        }
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Icon(
                                 imageVector = Icons.Default.LocationOn,
@@ -102,14 +116,24 @@ fun HomeScreen(
                             )
                             Text(
                                 text = locationLabel,
-                                style = MaterialTheme.typography.labelSmall,
+                                style = MaterialTheme.typography.labelMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                maxLines = 1,
                                 modifier = Modifier.padding(start = 2.dp)
                             )
                         }
                     }
                 },
                 actions = {
+                    IconButton(onClick = onNavigateAssistant) {
+                        Icon(Icons.Default.Mic, contentDescription = "Voice Assistant")
+                    }
+                    IconButton(onClick = onNavigateAlerts) {
+                        Icon(Icons.Default.Notifications, contentDescription = "Reminders & Alerts")
+                    }
+                    IconButton(onClick = onNavigateLocations) {
+                        Icon(Icons.Default.LocationOn, contentDescription = "Saved Locations")
+                    }
                     IconButton(onClick = onNavigateCustomize) {
                         Icon(Icons.Default.Widgets, contentDescription = "Customize & Arrange Widgets")
                     }

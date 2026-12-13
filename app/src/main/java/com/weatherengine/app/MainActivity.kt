@@ -43,6 +43,7 @@ class WeatherEngineApp : Application() {
         appContainer = AppContainer(this)
         com.weatherengine.app.core.worker.LocationTrackingWorker.enqueueHourly(this)
         com.weatherengine.app.core.worker.HomeRainAlertWorker.enqueuePeriodic(this)
+        com.weatherengine.app.core.worker.NotificationSyncWorker.enqueuePeriodic(this)
     }
 }
 
@@ -53,6 +54,9 @@ sealed class Screen(val route: String) {
     data object Home : Screen("home")
     data object Settings : Screen("settings")
     data object CustomizeWidgets : Screen("customize_widgets")
+    data object Assistant : Screen("assistant")
+    data object Alerts : Screen("alerts")
+    data object SavedLocations : Screen("saved_locations")
 }
 
 class MainActivity : ComponentActivity() {
@@ -81,9 +85,11 @@ fun WeatherEngineAppNav(app: ComponentActivity) {
 
     LaunchedEffect(Unit) {
         val token = container.settingsStore.tokenFlow.first()
+        val navTarget = app.intent?.getStringExtra(com.weatherengine.app.core.worker.NotificationSyncWorker.EXTRA_NAVIGATE_TO)
         if (!token.isNullOrBlank()) {
             runCatching { container.repository.syncCloudPreferences() }
-            navController.navigate(Screen.Home.route) {
+            val dest = if (navTarget == "alerts") Screen.Alerts.route else Screen.Home.route
+            navController.navigate(dest) {
                 popUpTo(Screen.Auth.route) { inclusive = true }
             }
         }
@@ -139,7 +145,10 @@ fun WeatherEngineAppNav(app: ComponentActivity) {
                 onNavigateSettings = { navController.navigate(Screen.Settings.route) },
                 onNavigatePersonas = { navController.navigate(Screen.PersonaPicker.route) },
                 onNavigateAuth = { navController.navigate(Screen.Auth.route) },
-                onNavigateCustomize = { navController.navigate(Screen.CustomizeWidgets.route) }
+                onNavigateCustomize = { navController.navigate(Screen.CustomizeWidgets.route) },
+                onNavigateAssistant = { navController.navigate(Screen.Assistant.route) },
+                onNavigateAlerts = { navController.navigate(Screen.Alerts.route) },
+                onNavigateLocations = { navController.navigate(Screen.SavedLocations.route) }
             )
         }
         composable(Screen.PersonaPicker.route) {
@@ -175,6 +184,43 @@ fun WeatherEngineAppNav(app: ComponentActivity) {
             CustomizeWidgetsScreen(
                 viewModel = vm,
                 onNavigateBack = { navController.popBackStack() }
+            )
+        }
+        composable(Screen.Assistant.route) {
+            val vm: com.weatherengine.app.ui.assistant.AssistantViewModel = viewModel(factory = vmFactory {
+                com.weatherengine.app.ui.assistant.AssistantViewModel(container.repository, container.settingsStore)
+            })
+            com.weatherengine.app.ui.assistant.AssistantScreen(
+                viewModel = vm,
+                onNavigateBack = { navController.popBackStack() },
+                onRefreshHome = {
+                    navController.navigate(Screen.Home.route) {
+                        popUpTo(Screen.Home.route) { inclusive = true }
+                    }
+                }
+            )
+        }
+        composable(Screen.Alerts.route) {
+            val vm: com.weatherengine.app.ui.alerts.AlertsViewModel = viewModel(factory = vmFactory {
+                com.weatherengine.app.ui.alerts.AlertsViewModel(container.repository, container.settingsStore)
+            })
+            com.weatherengine.app.ui.alerts.AlertsScreen(
+                viewModel = vm,
+                onNavigateBack = { navController.popBackStack() }
+            )
+        }
+        composable(Screen.SavedLocations.route) {
+            val vm: com.weatherengine.app.ui.locations.SavedLocationsViewModel = viewModel(factory = vmFactory {
+                com.weatherengine.app.ui.locations.SavedLocationsViewModel(container.repository, container.settingsStore)
+            })
+            com.weatherengine.app.ui.locations.SavedLocationsScreen(
+                viewModel = vm,
+                onNavigateBack = { navController.popBackStack() },
+                onLocationSelected = {
+                    navController.navigate(Screen.Home.route) {
+                        popUpTo(Screen.Home.route) { inclusive = true }
+                    }
+                }
             )
         }
     }

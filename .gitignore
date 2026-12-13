@@ -16,6 +16,10 @@ out/
 *.ap_
 *.dex
 *.class
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+!**/gradle/wrapper/gradle-wrapper.jar
+*.war
 output-metadata.json
 *.hprof
 reports/
@@ -34,11 +38,16 @@ app-config.properties
 *.env
 .env.*
 !.env.example
+docker-compose.override.yml
+application-local.yml
+**/application-local.yml
 *.jks
 *.keystore
 *.pem
 *.key
 *.p12
+*.crt
+*.cer
 google-services.json
 firebase-service-account.json
 

@@ -247,6 +247,12 @@ class SettingsViewModel(
     fun logout() {
         viewModelScope.launch {
             settingsStore.clearAll()
+            appContext?.let { ctx ->
+                val wm = androidx.work.WorkManager.getInstance(ctx)
+                wm.cancelUniqueWork("weatherengine_cloud_notification_sync")
+                wm.cancelUniqueWork("weatherengine_home_rain_check")
+                wm.cancelUniqueWork("weatherengine_location_tracking")
+            }
             _navigateAuth.tryEmit(Unit)
         }
     }
