@@ -24,6 +24,8 @@ captures/
 # Gradle, Kotlin & JVM Build Outputs
 build/
 **/build/
+bin/
+**/bin/
 !**/src/**/build/
 .gradle/
 **/.gradle/
